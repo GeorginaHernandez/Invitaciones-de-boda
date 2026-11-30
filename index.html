@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elegance Nupcial - Creador de Invitaciones Animadas</title>
+  <!-- Google Fonts: Luxury Wedding Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="theme-gold">
+  <!-- Top App Navigation Bar -->
+  <header class="app-header">
+    <div class="brand-wrapper">
+      <div class="brand-icon">💍</div>
+      <div class="brand-titles">
+        <h1>ELEGANCE NUPCIAL</h1>
+        <p>Estudio de Invitaciones Animadas para Boda</p>
+      </div>
+    </div>
+
+    <!-- Export & Share Buttons -->
+    <div class="header-actions">
+      <button class="btn-action btn-outline btn-lang-toggle" id="btnHeaderLangToggle" title="Cambiar idioma / Switch language">
+        🌐 ES | EN
+      </button>
+      <button class="btn-action btn-admin-profile active" id="btnAdminProfile" title="Perfil del Administrador (Main User)">
+        👑 Perfil del Administrador
+      </button>
+      <button class="btn-action btn-outline" id="btnSwitchToGuestMode" title="Bloquear edición y ver exactamente como lo verán los invitados">
+        👁️ Vista de Invitados (Bloquear)
+      </button>
+      <button class="btn-action btn-gold" id="btnPrintInvitation" title="Imprimir invitación directamente con el diseño de presentación completo">
+        🖨️ Imprimir Invitación
+      </button>
+      <button class="btn-action btn-outline" id="btnExportPdf" title="Descargar tarjeta PDF interactiva de alta resolución con QR">
+        📄 Descargar PDF con QR
+      </button>
+      <button class="btn-action btn-outline" id="btnExportVideo" title="Descargar video animado en MP4 para enviar por WhatsApp">
+        🎬 Descargar Video MP4
+      </button>
+      <button class="btn-action btn-outline" id="btnExportHtml" title="Guardar archivo de tarjeta web interactiva para abrir sin internet">
+        💾 Guardar Tarjeta Web (.html)
+      </button>
+      <button class="btn-action btn-outline" id="btnDownloadQr" title="Descargar imagen del Código QR para enviar o imprimir">
+        📱 Código QR (PNG)
+      </button>
+      <button class="btn-action btn-whatsapp-header" id="btnOpenShareModal" title="Enviar como archivo multimedia o mensaje por WhatsApp / SMS">
+        📦 Enviar Invitación (Multimedia / SMS)
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Guest Actions Bar (Shown when in Guest Mode for clean guest actions) -->
+  <div class="floating-guest-actions-bar" id="floatingGuestBar">
+    <button class="btn-action btn-outline btn-sm" id="btnGuestLangToggle" title="Cambiar idioma / Switch language">🌐 ES | EN</button>
+    <button class="btn-action btn-outline btn-sm" id="btnGuestPrint" title="Imprimir invitación">🖨️ Imprimir</button>
+    <button class="btn-action btn-outline btn-sm" id="btnGuestPdf" title="Descargar PDF">📄 Descargar PDF</button>
+  </div>
+
+  <!-- Studio Split Layout -->
+  <main class="studio-layout">
+    <!-- Left Column: Customization Editor -->
+    <aside class="editor-panel">
+      <div class="editor-header">
+        <div>
+          <h2>👑 PERFIL DEL ADMINISTRADOR (MAIN USER)</h2>
+          <div id="saveStatusBadge" style="font-size: 10.5px; color: #25D366; margin-top: 2px; font-weight: 600;">✓ Perfil de Administrador activo · Todos los cambios guardados</div>
+        </div>
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <button class="btn-save-main" id="btnSaveMainChanges" title="Guardar todos los cambios permanentemente">💾 Guardar Cambios</button>
+          <button class="btn-reset-demo" id="btnResetDemo">Restaurar Ejemplo</button>
+        </div>
+      </div>
+
+      <!-- Inline Direct Editing Banner for Admin -->
+      <div class="admin-inline-edit-banner" id="adminInlineBanner">
+        <span>✏️ <strong>Edición Libre Activa:</strong> Edita desde este panel o haz clic directamente sobre cualquier texto de la invitación para modificar lo que quieras.</span>
+      </div>
+
+      <!-- Category Nav Tabs -->
+      <nav class="editor-nav" id="editorNav">
+        <button class="nav-pill active" data-tab="tab-novios">💍 Novios & Invitado</button>
+        <button class="nav-pill" data-tab="tab-fecha">📅 Fecha & Hora</button>
+        <button class="nav-pill" data-tab="tab-lugares">📍 Ubicaciones</button>
+        <button class="nav-pill" data-tab="tab-media">📷 Foto, Video & Música</button>
+        <button class="nav-pill" data-tab="tab-slideshow" style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(200, 140, 60, 0.2)); border-color: var(--gold-light);">🎞️ Video con Fotos</button>
+        <button class="nav-pill" data-tab="tab-itinerario">🥂 Itinerario</button>
+        <button class="nav-pill" data-tab="tab-detalles">👗 Vestimenta & Regalos</button>
+        <button class="nav-pill" data-tab="tab-rsvp">💬 Invitados & RSVP</button>
+        <button class="nav-pill" data-tab="tab-estilos">🎨 Temas & Efectos</button>
+        <button class="nav-pill" data-tab="tab-admin" style="border-color: var(--gold-primary);">👑 Perfil del Administrador</button>
+      </nav>
+
+      <!-- Scrollable Form Container -->
+      <div class="editor-scroll-area">
+        <!-- TAB 1: NOVIOS & INVITADO -->
+        <section class="form-section active" id="tab-novios">
+          <h3 class="form-section-title">Los Novios & Monograma</h3>
+          <p class="form-section-subtitle">Ingresa los nombres de la pareja y los datos del invitado como parte de la presentación.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inputBrideName">Nombre de la Novia:</label>
+              <input type="text" id="inputBrideName" value="Gina">
+            </div>
+            <div class="form-group">
+              <label for="inputGroomName">Nombre del Novio:</label>
+              <input type="text" id="inputGroomName" value="One">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inputInitials">Iniciales para el Sello de Cera: <small>(Máx 5 letras)</small></label>
+              <input type="text" id="inputInitials" value="G & O" maxlength="6">
+            </div>
+            <div class="form-group">
+              <label for="inputParentGreeting">Dedicatoria / Bendición:</label>
+              <input type="text" id="inputParentGreeting" value="Con la bendición de Dios y de nuestras familias">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inputQuote">Frase Romántica / Pensamiento:</label>
+            <textarea id="inputQuote" rows="3">El amor no se mira con los ojos, sino con el alma... Y hoy queremos celebrar el inicio de nuestra historia contigo.</textarea>
+          </div>
+
+          <!-- DATOS DEL INVITADO INTEGRADOS EN LA PRESENTACIÓN -->
+          <div style="background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 14px; margin-top: 14px;">
+            <h4 style="font-size: 13px; color: var(--gold-light); margin-bottom: 6px; font-family: var(--font-cinzel); letter-spacing: 1px;">🎟️ Datos de los Invitados (Para Presentación e Impresión)</h4>
+            <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 12px;">
+              Esta información se integra con la misma tipografía elegante dentro de la presentación al ver e imprimir la invitación.
+            </p>
+            <div class="form-group">
+              <label for="inputGuestName">Nombre del Invitado o Familia:</label>
+              <input type="text" id="inputGuestName" value="Familia y Amigos Especiales" placeholder="Ej: Familia Morales Hernández">
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="inputGuestPasses">Pases Reservados:</label>
+                <input type="text" id="inputGuestPasses" value="2 Pases de Honor" placeholder="Ej: 2 Pases">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="inputGuestTable">Mesa / Dedicatoria:</label>
+                <input type="text" id="inputGuestTable" value="Mesa Principal VIP" placeholder="Ej: Mesa 5 / Pase VIP">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: FECHA & HORA -->
+        <section class="form-section" id="tab-fecha">
+          <h3 class="form-section-title" id="t2Title">Fecha del Evento</h3>
+          <p class="form-section-subtitle" id="t2Subtitle">Define los días y horas para la Ceremonia y para la Recepción (pueden ser fechas distintas).</p>
+
+          <div style="background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 12px; padding: 14px; margin-bottom: 14px;">
+            <h4 style="font-size: 13px; color: var(--gold-light); margin-bottom: 8px;">⛪ Fecha y Hora de la Ceremonia</h4>
+            <div class="form-group">
+              <label for="inputWeddingDateText" id="labelWeddingDateText">Fecha Escrita de la Ceremonia (para la tarjeta):</label>
+              <input type="text" id="inputWeddingDateText" value="Sábado, 24 de Octubre de 2026">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inputWeddingDateIso" id="labelWeddingDateIso">Fecha para Cuenta Regresiva:</label>
+                <input type="date" id="inputWeddingDateIso" value="2026-10-24">
+              </div>
+              <div class="form-group">
+                <label for="inputCeremonyTime" id="labelCeremonyTime">Hora de Inicio de la Ceremonia:</label>
+                <input type="text" id="inputCeremonyTime" value="16:00 hrs">
+              </div>
+            </div>
+          </div>
+
+          <div style="background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 12px; padding: 14px;">
+            <h4 style="font-size: 13px; color: var(--gold-light); margin-bottom: 8px;">🥂 Fecha y Hora de la Recepción</h4>
+            <div class="form-group">
+              <label for="inputReceptionDateText" id="labelReceptionDateText">Fecha de la Recepción (si es distinta a la ceremonia):</label>
+              <input type="text" id="inputReceptionDateText" value="Sábado, 24 de Octubre de 2026" placeholder="Ej: Sábado, 24 de Octubre de 2026">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="inputReceptionTimeTabFecha">Hora de Recepción:</label>
+              <input type="text" id="inputReceptionTimeTabFecha" value="18:30 hrs" placeholder="Ej: 18:30 hrs">
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: LUGARES & MAPAS -->
+        <section class="form-section" id="tab-lugares">
+          <h3 class="form-section-title">Ceremonia & Recepción</h3>
+          <p class="form-section-subtitle">Configura los nombres de las locaciones y los enlaces directos a Google Maps.</p>
+
+          <div style="background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+            <h4 style="font-size: 13px; color: var(--gold-light); margin-bottom: 10px;">⛪ Ceremonia Religiosa o Civil</h4>
+            <div class="form-group">
+              <label for="inputCeremonyPlace">Lugar del Templo / Salón:</label>
+              <input type="text" id="inputCeremonyPlace" value="Catedral Basílica Metropolitana">
+            </div>
+            <div class="form-group">
+              <label for="inputCeremonyAddress">Dirección Completa:</label>
+              <input type="text" id="inputCeremonyAddress" value="Av. Independencia #100, Centro Histórico">
+            </div>
+            <div class="form-group">
+              <label for="inputCeremonyMapUrl">Enlace de Google Maps:</label>
+              <input type="url" id="inputCeremonyMapUrl" value="https://maps.google.com/?q=Catedral+Metropolitana">
+            </div>
+          </div>
+
+          <div style="background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 12px; padding: 14px;">
+            <h4 style="font-size: 13px; color: var(--gold-light); margin-bottom: 10px;" id="receptionBoxHeader">🥂 Recepción, Banquete & Fiesta</h4>
+            <div class="form-group">
+              <label for="inputReceptionDateText2" id="labelReceptionDateText2">Fecha de la Recepción (si es distinta a la ceremonia):</label>
+              <input type="text" id="inputReceptionDateText2" value="Sábado, 24 de Octubre de 2026" placeholder="Ej: Sábado, 24 de Octubre de 2026">
+            </div>
+            <div class="form-group">
+              <label for="inputReceptionPlace" id="labelReceptionPlace">Salón o Hacienda:</label>
+              <input type="text" id="inputReceptionPlace" value="Hacienda Real Los Jardines">
+            </div>
+            <div class="form-group">
+              <label for="inputReceptionAddress" id="labelReceptionAddress">Dirección Completa:</label>
+              <input type="text" id="inputReceptionAddress" value="Carretera Nacional Km 12.5, Jardín Real">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inputReceptionTime" id="labelReceptionTime">Hora de Recepción:</label>
+                <input type="text" id="inputReceptionTime" value="18:30 hrs">
+              </div>
+              <div class="form-group">
+                <label for="inputReceptionMapUrl" id="labelReceptionMapUrl">Enlace de Google Maps:</label>
+                <input type="url" id="inputReceptionMapUrl" value="https://maps.google.com/?q=Hacienda+Los+Jardines">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: FOTO DE PRESENTACION, VIDEO & MUSICA -->
+        <section class="form-section" id="tab-media">
+          <h3 class="form-section-title">Foto de Presentación, Video & Música</h3>
+          <p class="form-section-subtitle">Personaliza la foto de presentación de los novios, el video que se reproducirá debajo y la música de fondo.</p>
+
+          <!-- 1. Foto de Presentación de los Novios -->
+          <div class="form-group" style="background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 14px; margin-bottom: 18px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <label style="font-size: 13.5px; font-weight: 700; color: var(--gold-light); margin: 0;">
+                📷 1. Foto de Presentación de los Novios
+              </label>
+              <span style="font-size: 11px; color: #25D366; font-weight: 600;">✓ Digital e Impresa</span>
+            </div>
+            <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 12px;">
+              Esta es su foto principal de pareja. Se muestra en la tarjeta de invitación interactiva y es la foto que encabeza la <strong>invitación impresa y descargable (PDF)</strong> dentro de su marco floral de honor.
+            </p>
+            
+            <div class="photo-actions-bar">
+              <button type="button" class="btn-upload-primary" id="btnTriggerPhotoUpload">
+                📷 Seleccionar / Cambiar Foto de mi PC
+              </button>
+              <button type="button" class="btn-restore-photo" id="btnRestoreOriginalPhoto">
+                🔄 Restaurar
+              </button>
+            </div>
+
+            <div class="file-upload-zone" id="photoDropZone" style="margin-top: 10px;">
+              <input type="file" id="inputPhotoFile" accept="image/*">
+              <div class="upload-icon">🖼️</div>
+              <div class="upload-text">O arrastra tu foto aquí para cambiarla</div>
+              <div class="upload-hint">Formatos soportados: JPG, PNG, WEBP, HEIC</div>
+            </div>
+
+            <!-- Alternative URL input -->
+            <div style="margin-top: 10px;">
+              <label for="inputPhotoUrl"><small>O pegar enlace directo (URL) de una imagen:</small></label>
+              <input type="url" id="inputPhotoUrl" placeholder="https://ejemplo.com/nuestra-foto.jpg">
+            </div>
+
+            <!-- Pre-loaded romantic presets -->
+            <div style="margin-top: 12px;">
+              <label><small>O elige una foto romántica prediseñada:</small></label>
+              <div class="photo-presets-row">
+                <button type="button" class="photo-preset-chip active" data-src="/assets/couple.jpg">🌸 Jardín Dorado</button>
+                <button type="button" class="photo-preset-chip" data-src="/assets/floral_bg.jpg">🌿 Marco Floral</button>
+                <button type="button" class="photo-preset-chip" data-src="/assets/gold_seal.jpg">💌 Sello Nupcial</button>
+              </div>
+            </div>
+
+            <!-- Image framing controls -->
+            <div class="photo-framing-row">
+              <div>
+                <label for="selectPhotoPosition"><small>Enfoque de la foto:</small></label>
+                <select id="selectPhotoPosition">
+                  <option value="center">Centro (Equilibrado)</option>
+                  <option value="top">Arriba (Enfocar rostros)</option>
+                  <option value="bottom">Abajo</option>
+                </select>
+              </div>
+              <div>
+                <label for="selectPhotoFit"><small>Ajuste de imagen:</small></label>
+                <select id="selectPhotoFit">
+                  <option value="cover">Llenar marco (Cover)</option>
+                  <option value="contain">Foto completa (Contain)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="photo-success-badge" id="photoSuccessBadge">✨ ¡Foto de presentación actualizada y guardada!</div>
+            <img src="/assets/couple.jpg" alt="Vista previa de los novios" class="thumbnail-preview" id="photoPreviewThumb">
+          </div>
+
+          <!-- 2. Video Animado con Fotos de mi Elección -->
+          <div class="form-group" style="background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 14px; margin-bottom: 18px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <label style="font-size: 13.5px; font-weight: 700; color: var(--gold-light); margin: 0;">
+                🎥 2. Video Animado con Fotos de mi Elección
+              </label>
+              <span style="font-size: 11px; color: var(--gold-primary);">Pantalla inferior (Debajo de la foto)</span>
+            </div>
+            <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 12px;">
+              Este video animado con tus fotos se reproduce en la pantalla inferior, justo debajo de la foto de presentación de los novios.
+            </p>
+
+            <div class="file-upload-zone">
+              <input type="file" id="inputVideoFile" accept="video/mp4,video/webm">
+              <div class="upload-icon">🎥</div>
+              <div class="upload-text">Subir video corto (.mp4) de la pareja</div>
+              <div class="upload-hint">Se reproducirá en la pantalla de abajo de la invitación</div>
+            </div>
+            <div style="margin-top: 8px;">
+              <label for="inputVideoUrl"><small>O ingresa una URL de video directa:</small></label>
+              <input type="url" id="inputVideoUrl" placeholder="https://ejemplo.com/nuestro-video.mp4">
+            </div>
+
+            <!-- Integrated Audio Checkbox (Requested by User) -->
+            <div class="video-audio-toggle-card" style="background: rgba(212, 175, 55, 0.08); border: 1.5px solid var(--gold-primary); border-radius: 12px; padding: 12px 14px; margin-top: 14px;">
+              <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0; font-size: 13px; font-weight: 700; color: #fff;">
+                <input type="checkbox" id="checkVideoHasAudio" style="width: 18px; height: 18px; accent-color: var(--gold-primary); cursor: pointer;">
+                <span>🔊 Mi video animado tiene su propia música</span>
+              </label>
+              <p style="font-size: 11.5px; color: var(--text-muted); margin: 6px 0 0 28px;">
+                Si tu video animado con fotos ya cuenta con su propia música, márcalo aquí para que se reproduzca <strong>únicamente el audio de tu video</strong> y no se reproduzca música por defecto.
+              </p>
+
+              <div style="border-top: 1px dashed rgba(212, 175, 55, 0.3); margin: 10px 0 6px 0; padding-top: 10px;">
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0; font-size: 13px; font-weight: 700; color: #fff;">
+                  <input type="checkbox" id="checkVideoMuted" style="width: 18px; height: 18px; accent-color: var(--gold-primary); cursor: pointer;">
+                  <span>🔇 Dejar el video en completo silencio (Mudo)</span>
+                </label>
+                <p style="font-size: 11.5px; color: var(--text-muted); margin: 6px 0 0 28px;">
+                  Marca aquí si quieres que el video se reproduzca sin ningún sonido o música.
+                </p>
+              </div>
+
+              <div id="videoAudioActiveNotice" style="display: none; margin: 8px 0 0 28px; font-size: 11.5px; color: #25D366; font-weight: 600;">
+                ✨ ¡Listo! Se reproducirá el audio integrado de tu video durante la presentación. No es necesario seleccionar ni subir música de fondo.
+              </div>
+            </div>
+
+            <div class="slideshow-shortcut-card" style="margin-top: 14px; background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(30,24,20,0.85)); border: 1px dashed var(--gold-primary); border-radius: 12px; padding: 14px; text-align: center;">
+              <div style="font-size: 20px; margin-bottom: 4px;">🎞️✨</div>
+              <p style="font-size: 13px; color: var(--gold-light); margin-bottom: 4px; font-weight: 600;">¿Quieres crear o editar el video con tus fotos?</p>
+              <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;">Agrega tus fotografías, dedicatorias y genera el video animado musicalizado para que se reproduzca en la pantalla de abajo.</p>
+              <button type="button" class="btn-action btn-gold" id="btnGoToSlideshowTab" style="width: 100%; justify-content: center; font-size: 12px; padding: 8px 12px;">
+                🎬 Abrir Creador de Video con Fotos
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Música de Fondo (Solo si el video NO tiene música) -->
+          <div id="backgroundMusicSection" style="background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <label style="font-size: 13.5px; font-weight: 700; color: var(--gold-light); margin: 0;">
+                🎵 3. Música de Fondo (Solo si el video NO tiene música)
+              </label>
+              <span id="badgeMusicStatus" style="font-size: 11px; color: var(--gold-light);">⏱️ 2 minutos</span>
+            </div>
+
+            <div id="musicDisabledNotice" style="display: none; background: rgba(37, 211, 102, 0.1); border: 1px solid rgba(37, 211, 102, 0.35); border-radius: 8px; padding: 10px 12px; font-size: 11.5px; color: #25D366; margin-bottom: 12px; font-weight: 600;">
+              ✓ Tu video ya tiene música integrada. La música de fondo externa está desactivada para no sobreponerse y no es requerida.
+            </div>
+
+            <div id="musicControlsGroup">
+              <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 12px;">
+                Si tu video no tiene sonido o prefieres una melodía clásica de fondo para los 2 minutos, elígela aquí:
+              </p>
+
+              <label for="selectMusicTrack">Seleccionar Canción de Fondo:</label>
+              <select id="selectMusicTrack">
+                <option value="none">🔇 Sin música de fondo (En silencio)</option>
+                <option value="canon">🎼 Canon de Pachelbel en Re Mayor (Sinfonía Nupcial)</option>
+                <option value="piano">🎹 Vals Romántico de Piano</option>
+                <option value="custom">🎵 Subir mi propia canción (.mp3)</option>
+              </select>
+
+              <div class="form-group" id="customAudioGroup" style="display: none; margin-top: 10px;">
+                <label>Subir tu archivo de música (.mp3 / .wav / .m4a):</label>
+                <div class="file-upload-zone">
+                  <input type="file" id="inputAudioFile" accept="audio/*">
+                  <div class="upload-icon">🎵</div>
+                  <div class="upload-text">Selecciona tu canción preferida</div>
+                  <div class="upload-hint" id="customAudioFileName">Ningún archivo seleccionado</div>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 10px; margin-bottom: 0;">
+                <label for="inputVolume">Volumen de la música: <span id="volumeValue">60%</span></label>
+                <input type="range" id="inputVolume" min="0" max="100" value="60" style="accent-color: var(--gold-primary);">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB NUEVO: CREADOR DE VIDEO CON FOTOS -->
+        <section class="form-section" id="tab-slideshow">
+          <h3 class="form-section-title">Creador de Video con Fotos</h3>
+          <p class="form-section-subtitle">
+            Sube las fotografías que desees desde tu PC, añade frases o dedicatorias a cada momento y genera un video cinematográfico musicalizado en formato MP4.
+          </p>
+
+          <!-- Upload Dropzone & Button -->
+          <div class="form-group">
+            <label>Subir Fotografías para el Video:</label>
+            <div class="photo-actions-bar">
+              <button type="button" class="btn-upload-primary" id="btnTriggerSlideshowUpload">
+                📸 Seleccionar Fotos de mi PC (Una o varias)
+              </button>
+              <button type="button" class="btn-restore-photo" id="btnLoadDemoSlideshowPhotos" title="Cargar fotos de muestra">
+                🌸 Fotos de Ejemplo
+              </button>
+            </div>
+
+            <div class="file-upload-zone" id="slideshowDropZone" style="margin-top: 10px;">
+              <input type="file" id="inputSlideshowFiles" multiple accept="image/*" style="display: none;">
+              <div class="upload-icon">🎞️</div>
+              <div class="upload-text">Arrastra aquí varias fotos de tu PC</div>
+              <div class="upload-hint">Puedes seleccionar múltiples archivos JPG, PNG o WEBP a la vez</div>
+            </div>
+          </div>
+
+          <!-- Counter and Stats Bar -->
+          <div class="slideshow-stats-bar" id="slideshowStatsBar">
+            <span id="slideshowCountBadge">📷 0 fotos agregadas</span>
+            <span id="slideshowDurationBadge">⏱️ Duración estimada: 0s</span>
+            <button type="button" class="btn-clear-slideshow" id="btnClearSlideshowPhotos">🗑️ Vaciar Lista</button>
+          </div>
+
+          <!-- Dynamic List of Photo Cards -->
+          <div class="slideshow-photos-list" id="slideshowPhotosList">
+            <div class="slideshow-empty-state" id="slideshowEmptyState">
+              <div style="font-size: 32px; margin-bottom: 8px;">📷✨</div>
+              <h4 style="color: var(--gold-light); font-size: 14px; margin-bottom: 4px;">Aún no has agregado fotos</h4>
+              <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+                Haz clic en "Seleccionar Fotos de mi PC" arriba o en "Fotos de Ejemplo" para comenzar a armar tu video romántico.
+              </p>
+            </div>
+          </div>
+
+          <!-- Video Settings (Slide Duration, Music) -->
+          <div style="background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 12px; padding: 14px; margin-top: 16px;">
+            <h4 style="font-size: 13px; color: var(--gold-light); margin-bottom: 10px;">⚙️ Ajustes del Video</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="selectSlideDuration">Tiempo por Fotografía:</label>
+                <select id="selectSlideDuration">
+                  <option value="2.5">2.5 segundos (Dinámico)</option>
+                  <option value="3.5" selected>3.5 segundos (Recomendado - Romántico)</option>
+                  <option value="5.0">5.0 segundos (Pausado y Elegante)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="selectSlideshowMusic">Música de Acompañamiento:</label>
+                <select id="selectSlideshowMusic">
+                  <option value="same">Usar la misma música de la invitación</option>
+                  <option value="canon">🎼 Canon de Pachelbel</option>
+                  <option value="piano">🎹 Vals de Piano</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selector de Duración del Video & Enlace QR a Página Web -->
+          <div class="form-group" style="margin-top: 14px; background: rgba(212, 175, 55, 0.06); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 12px 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+              <label for="selectVideoDuration" style="font-size: 13px; font-weight: 700; color: var(--gold-light); margin: 0;">
+                ⏱️ Duración del Video Animado:
+              </label>
+              <span id="badgeVideoDuration" style="font-size: 11px; color: #25D366; font-weight: 600;">2:30 min</span>
+            </div>
+            <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 8px;">
+              El video de 2 minutos y medio distribuye armoniosamente la portada caligráfica, tus momentos en video/fotos, las locaciones y el código QR final que lleva a tu página web pública.
+            </p>
+            <select id="selectVideoDuration">
+              <option value="150" selected>⏱️ 2 minutos y medio (150 seg) - Recomendado para compartir</option>
+              <option value="120">⏱️ 2 minutos (120 seg)</option>
+              <option value="60">⏱️ 1 minuto (60 seg)</option>
+              <option value="30">⏱️ 30 segundos (30 seg)</option>
+            </select>
+          </div>
+
+          <!-- Primary Generation Button -->
+          <div style="margin-top: 18px;">
+            <button type="button" class="btn-action btn-gold" id="btnGenerateSlideshowVideo" style="width: 100%; justify-content: center; font-size: 14px; padding: 12px;">
+              🎬 Generar y Descargar Video MP4 de Fotos
+            </button>
+          </div>
+
+          <!-- Result Area (Appears after generation) -->
+          <div class="slideshow-result-box" id="slideshowResultBox" style="display: none; margin-top: 18px;">
+            <h4 style="color: var(--gold-light); font-size: 13px; margin-bottom: 8px;">✨ ¡Tu video con fotos está listo!</h4>
+            <video id="slideshowResultVideo" controls style="width: 100%; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.4); max-height: 380px; background: #000;"></video>
+            
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
+              <button type="button" class="btn-action btn-gold" id="btnDownloadSlideshowAgain" style="flex: 1; justify-content: center; font-size: 12px;">
+                💾 Descargar Video MP4
+              </button>
+              <button type="button" class="btn-action btn-outline" id="btnApplySlideshowToCard" style="flex: 1; justify-content: center; font-size: 12px;">
+                💌 Usar en mi Invitación
+              </button>
+            </div>
+            <div class="photo-success-badge" id="slideshowAppliedBadge" style="margin-top: 8px;">
+              ✨ ¡Video de fotos aplicado a la tarjeta de invitación!
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: ITINERARIO -->
+        <section class="form-section" id="tab-itinerario">
+          <h3 class="form-section-title">Itinerario del Día</h3>
+          <p class="form-section-subtitle">Permite a tus invitados conocer los momentos clave de tu celebración.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Hora 1:</label>
+              <input type="text" id="itinTime1" value="16:00">
+            </div>
+            <div class="form-group">
+              <label>Evento 1:</label>
+              <input type="text" id="itinLabel1" value="Ceremonia Religiosa">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Hora 2:</label>
+              <input type="text" id="itinTime2" value="17:30">
+            </div>
+            <div class="form-group">
+              <label>Evento 2:</label>
+              <input type="text" id="itinLabel2" value="Cóctel de Bienvenida & Fotos">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Hora 3:</label>
+              <input type="text" id="itinTime3" value="19:00">
+            </div>
+            <div class="form-group">
+              <label>Evento 3:</label>
+              <input type="text" id="itinLabel3" value="Banquete Nupcial">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Hora 4:</label>
+              <input type="text" id="itinTime4" value="20:30">
+            </div>
+            <div class="form-group">
+              <label>Evento 4:</label>
+              <input type="text" id="itinLabel4" value="Primer Vals de los Novios">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Hora 5:</label>
+              <input type="text" id="itinTime5" value="21:00">
+            </div>
+            <div class="form-group">
+              <label>Evento 5:</label>
+              <input type="text" id="itinLabel5" value="Gran Fiesta y Brindis">
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: VESTIMENTA -->
+        <section class="form-section" id="tab-detalles">
+          <h3 class="form-section-title" id="t7Title">Código de Vestimenta</h3>
+          <p class="form-section-subtitle" id="t7Subtitle">Indica la etiqueta de vestimenta recomendada para tus invitados.</p>
+
+          <div class="form-group">
+            <label for="inputDressCode" id="labelDressCode">Código de Vestimenta:</label>
+            <input type="text" id="inputDressCode" value="Formal Riguroso">
+          </div>
+
+          <div class="form-group">
+            <label for="inputSpecialNotes" id="labelSpecialNotes">Nota Adicional: <small>(Opcional)</small></label>
+            <input type="text" id="inputSpecialNotes" value="" placeholder="Ej: Traje de gala / Código de color">
+          </div>
+        </section>
+
+        <!-- TAB 7: RSVP & GUEST MANAGEMENT -->
+        <section class="form-section" id="tab-rsvp">
+          <h3 class="form-section-title" id="t8Title">Confirmación de Asistencia (RSVP)</h3>
+          <p class="form-section-subtitle" id="t8Subtitle">Gestiona la lista de invitados que confirman su asistencia y configura tu enlace directo de WhatsApp.</p>
+
+          <!-- Attendance Stats Summary Cards -->
+          <div class="rsvp-stats-grid">
+            <div class="rsvp-stat-card">
+              <div class="rsvp-stat-num" id="statTotalGuests">0</div>
+              <div class="rsvp-stat-label" id="lblStatTotal">Total Registrados</div>
+            </div>
+            <div class="rsvp-stat-card">
+              <div class="rsvp-stat-num" style="color: #25D366;" id="statAttendingGuests">0</div>
+              <div class="rsvp-stat-label" id="lblStatAttending">Asistirán</div>
+            </div>
+            <div class="rsvp-stat-card">
+              <div class="rsvp-stat-num" style="color: var(--gold-light);" id="statConfirmedPasses">0</div>
+              <div class="rsvp-stat-label" id="lblStatPasses">Pases Confirmados</div>
+            </div>
+            <div class="rsvp-stat-card">
+              <div class="rsvp-stat-num" style="color: #ff6b6b;" id="statDeclinedGuests">0</div>
+              <div class="rsvp-stat-label" id="lblStatDeclined">No Asistirán</div>
+            </div>
+          </div>
+
+          <!-- RSVP List Toolbar & Search -->
+          <div class="rsvp-controls-row">
+            <input type="text" id="inputSearchRsvp" class="rsvp-search-input" placeholder="🔍 Buscar invitado por nombre...">
+            <div class="rsvp-buttons-group">
+              <button type="button" class="btn-action btn-gold btn-sm" id="btnOpenAddGuestModal">
+                ➕ Agregar Manual
+              </button>
+              <button type="button" class="btn-action btn-outline btn-sm" id="btnExportRsvpCsv" title="Descargar archivo Excel / CSV de confirmaciones">
+                📥 Descargar CSV
+              </button>
+              <button type="button" class="btn-action btn-outline btn-sm" id="btnCopyRsvpText" title="Copiar lista de confirmados al portapapeles">
+                📋 Copiar Lista
+              </button>
+            </div>
+          </div>
+
+          <!-- Manual Guest Confirmation Inline Box (Collapsible) -->
+          <div id="rsvpManualBox" style="display: none; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 14px; margin-top: 12px; margin-bottom: 14px;">
+            <h4 style="font-size: 13px; color: var(--gold-light); margin-bottom: 10px;">➕ Registrar Confirmación Manual</h4>
+            <div class="form-row">
+              <div class="form-group" style="flex: 2;">
+                <label for="inputManualGuestName">Nombre del Invitado o Familia:</label>
+                <input type="text" id="inputManualGuestName" placeholder="Ej: Familia Morales / Carlos Ruiz">
+              </div>
+              <div class="form-group" style="flex: 1.2;">
+                <label for="selectManualPasses">Pases:</label>
+                <select id="selectManualPasses">
+                  <option value="1 Pase de Honor">1 Pase</option>
+                  <option value="2 Pases de Honor" selected>2 Pases</option>
+                  <option value="3 Pases de Honor">3 Pases</option>
+                  <option value="4 Pases de Honor">4 Pases</option>
+                  <option value="5 Pases de Honor">5 Pases</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row" style="align-items: center; justify-content: space-between; margin-top: 6px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Respuesta:</label>
+                <div style="display: flex; gap: 12px; margin-top: 4px;">
+                  <label style="display: flex; align-items: center; gap: 4px; font-size: 12px; cursor: pointer; color: #25D366; font-weight: 600;">
+                    <input type="radio" name="manualAttending" value="yes" checked> ✅ Asistirá
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 4px; font-size: 12px; cursor: pointer; color: #ff6b6b; font-weight: 600;">
+                    <input type="radio" name="manualAttending" value="no"> ❌ No asistirá
+                  </label>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn-action btn-outline btn-sm" id="btnCancelManualGuest">Cancelar</button>
+                <button type="button" class="btn-action btn-gold btn-sm" id="btnSaveManualGuest">Guardar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RSVP Confirmations Table Container -->
+          <div class="rsvp-table-wrapper" style="margin-top: 12px;">
+            <table class="rsvp-table" id="rsvpGuestsTable">
+              <thead>
+                <tr>
+                  <th style="text-align: left;">Invitado / Familia</th>
+                  <th>Asistencia</th>
+                  <th>Pases</th>
+                  <th>Fecha</th>
+                  <th style="text-align: center;">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="rsvpGuestsTableBody">
+                <!-- Dynamically populated rows -->
+              </tbody>
+            </table>
+            <div id="rsvpEmptyState" class="rsvp-empty-state" style="display: none;">
+              <div style="font-size: 28px; margin-bottom: 6px;">💌</div>
+              <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                Aún no hay confirmaciones registradas. Cuando tus invitados abran su invitación y confirmen en la pantalla inicial, aparecerán aquí automáticamente.
+              </p>
+            </div>
+          </div>
+
+          <!-- WhatsApp & Deadline Settings Divider -->
+          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(212, 175, 55, 0.2);">
+            <h4 style="font-size: 13px; color: var(--gold-light); margin-bottom: 12px;">📱 Configuración de WhatsApp y Fecha Límite</h4>
+            <div class="form-group">
+              <label for="inputWhatsappPhone">Número de WhatsApp (con lada de país):</label>
+              <input type="text" id="inputWhatsappPhone" value="+52 55 1234 5678" placeholder="+52 55 1234 5678">
+            </div>
+
+            <div class="form-group">
+              <label for="inputRsvpDeadline">Fecha Límite de Confirmación:</label>
+              <input type="text" id="inputRsvpDeadline" value="01 de Octubre de 2026">
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 8: ESTILOS & TEMAS -->
+        <section class="form-section" id="tab-estilos">
+          <h3 class="form-section-title">Paleta de Colores & Efectos</h3>
+          <p class="form-section-subtitle">Elige el estilo visual y el tipo de partículas animadas que flotarán en pantalla.</p>
+
+          <div class="theme-picker-grid">
+            <div class="theme-card active" data-theme="theme-gold">
+              <div class="theme-color-badge" style="background: linear-gradient(135deg, #fce08a, #d4af37);"></div>
+              <div class="theme-card-info">
+                <h4>Oro Champaña</h4>
+                <p>Clásico y Luminoso</p>
+              </div>
+            </div>
+
+            <div class="theme-card" data-theme="theme-rosegold">
+              <div class="theme-color-badge" style="background: linear-gradient(135deg, #f7d6dc, #c47b89);"></div>
+              <div class="theme-card-info">
+                <h4>Oro Rosa & Rubor</h4>
+                <p>Romántico y Dulce</p>
+              </div>
+            </div>
+
+            <div class="theme-card" data-theme="theme-emerald">
+              <div class="theme-color-badge" style="background: linear-gradient(135deg, #a3c9b7, #1e5e43);"></div>
+              <div class="theme-card-info">
+                <h4>Esmeralda Imperial</h4>
+                <p>Bosque y Realeza</p>
+              </div>
+            </div>
+
+            <div class="theme-card" data-theme="theme-burgundy">
+              <div class="theme-color-badge" style="background: linear-gradient(135deg, #d88998, #80182a);"></div>
+              <div class="theme-card-info">
+                <h4>Borgoña Terciopelo</h4>
+                <p>Pasión y Elegancia</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Animación de Partículas Flotantes:</label>
+            <select id="selectParticlesMode">
+              <option value="both">🌸 Pétalos de Rosa + Destellos Dorados (Recomendado)</option>
+              <option value="petals">🌸 Solo Pétalos de Rosa Suaves</option>
+              <option value="sparkles">✨ Solo Destellos y Polvo de Estrellas</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- TAB 9: PERFIL DEL ADMINISTRADOR & SEGURIDAD -->
+        <section class="form-section" id="tab-admin">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; border-bottom: 1px solid rgba(212, 175, 55, 0.25); padding-bottom: 12px;">
+            <div>
+              <h3 class="form-section-title" style="margin-bottom: 4px;">👑 Perfil del Administrador (Main User)</h3>
+              <p class="form-section-subtitle" style="margin-bottom: 0;">Panel maestro de control de boda y gestión de invitados.</p>
+            </div>
+            <div style="background: rgba(37, 211, 102, 0.15); border: 1px solid #25D366; color: #25D366; padding: 4px 10px; border-radius: 14px; font-size: 11px; font-weight: 700; white-space: nowrap;">
+              🟢 Sesión Activa
+            </div>
+          </div>
+
+          <!-- DOMINIO PROPIO Y PÁGINA WEB PÚBLICA (Para Código QR en Video) -->
+          <div style="background: rgba(212, 175, 55, 0.08); border: 1.5px solid var(--gold-primary); border-radius: 14px; padding: 16px; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 22px;">🌐</span>
+                <h4 style="font-size: 13.5px; color: var(--gold-light); margin: 0; font-family: var(--font-cinzel); letter-spacing: 0.5px;">Página Web Pública o Dominio Propio</h4>
+              </div>
+              <span style="font-size: 11px; color: #25D366; font-weight: 600;">✓ Código QR en Video</span>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px;">
+              Ingresa el dominio o dirección web pública donde publicarás tu invitación. El <strong>código QR que aparece al final del video animado</strong> llevará automáticamente a tus invitados a este enlace:
+            </p>
+            <div class="form-group" style="margin-bottom: 10px;">
+              <label for="inputPublicWebsiteUrl">URL o Dominio de tu Invitación Web:</label>
+              <input type="url" id="inputPublicWebsiteUrl" value="https://nuestraboda-gina-y-one.com" placeholder="https://tudominio.com">
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-action btn-outline btn-sm" id="btnTestPublicWebsite" style="font-size: 11.5px;">
+                👁️ Probar Enlace
+              </button>
+              <button type="button" class="btn-action btn-gold btn-sm" id="btnOpenDomainGuideModal" style="font-size: 11.5px;">
+                🚀 Guía para Publicar en tu Dominio
+              </button>
+              <button type="button" class="btn-action btn-outline btn-sm" id="btnDownloadWebForDomain" style="font-size: 11.5px;">
+                📦 Descargar Web (.html)
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Access Cards for Administrator -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+            <button type="button" class="btn-action btn-outline" id="btnAdminGoRsvp" style="justify-content: flex-start; padding: 12px; height: auto;">
+              <span style="font-size: 20px;">📊</span>
+              <div style="text-align: left;">
+                <div style="color: var(--gold-light); font-weight: 700; font-size: 12.5px;">Confirmaciones (RSVP)</div>
+                <div style="font-size: 11px; color: var(--text-muted);">Ver lista, exportar CSV</div>
+              </div>
+            </button>
+            <button type="button" class="btn-action btn-outline" id="btnAdminGoNovios" style="justify-content: flex-start; padding: 12px; height: auto;">
+              <span style="font-size: 20px;">💍</span>
+              <div style="text-align: left;">
+                <div style="color: var(--gold-light); font-weight: 700; font-size: 12.5px;">Datos de los Novios</div>
+                <div style="font-size: 11px; color: var(--text-muted);">Gina & One, frase</div>
+              </div>
+            </button>
+            <button type="button" class="btn-action btn-outline" id="btnAdminGoLugares" style="justify-content: flex-start; padding: 12px; height: auto;">
+              <span style="font-size: 20px;">⛪</span>
+              <div style="text-align: left;">
+                <div style="color: var(--gold-light); font-weight: 700; font-size: 12.5px;">Fechas & Lugares</div>
+                <div style="font-size: 11px; color: var(--text-muted);">Ceremonia y recepción</div>
+              </div>
+            </button>
+            <button type="button" class="btn-action btn-outline" id="btnAdminGoMedia" style="justify-content: flex-start; padding: 12px; height: auto;">
+              <span style="font-size: 20px;">📷</span>
+              <div style="text-align: left;">
+                <div style="color: var(--gold-light); font-weight: 700; font-size: 12.5px;">Fotos & Música</div>
+                <div style="font-size: 11px; color: var(--text-muted);">Música, fotos románticas</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Panel Exclusivo de Confirmaciones & Rechazos (RSVP) -->
+          <div style="background: rgba(20, 16, 12, 0.95); border: 1.5px solid var(--gold-primary); border-radius: 14px; padding: 18px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.4);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+              <h4 style="font-size: 14px; color: var(--gold-light); margin: 0; display: flex; align-items: center; gap: 8px;">
+                <span>📊</span> <span>Lista de Invitados (Confirmados & Rechazados)</span>
+              </h4>
+              <div style="display: flex; gap: 6px;">
+                <button type="button" class="btn-action btn-outline btn-sm" id="btnAdminExportRsvpCsv" style="font-size: 11px;">
+                  📥 Descargar CSV
+                </button>
+                <button type="button" class="btn-action btn-outline btn-sm" id="btnAdminCopyRsvpText" style="font-size: 11px;">
+                  📋 Copiar Lista
+                </button>
+              </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;">
+              <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(212,175,55,0.25); border-radius: 8px; padding: 8px; text-align: center;">
+                <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Total</div>
+                <div id="statAdminTotal" style="font-size: 18px; font-weight: 700; color: #fff;">0</div>
+              </div>
+              <div style="background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.3); border-radius: 8px; padding: 8px; text-align: center;">
+                <div style="font-size: 10px; color: #25D366; text-transform: uppercase;">Asistirán</div>
+                <div id="statAdminAttending" style="font-size: 18px; font-weight: 700; color: #25D366;">0</div>
+              </div>
+              <div style="background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); border-radius: 8px; padding: 8px; text-align: center;">
+                <div style="font-size: 10px; color: var(--gold-light); text-transform: uppercase;">Pases</div>
+                <div id="statAdminPasses" style="font-size: 18px; font-weight: 700; color: var(--gold-light);">0</div>
+              </div>
+              <div style="background: rgba(255,75,75,0.1); border: 1px solid rgba(255,75,75,0.3); border-radius: 8px; padding: 8px; text-align: center;">
+                <div style="font-size: 10px; color: #ff6b6b; text-transform: uppercase;">No Asistirán</div>
+                <div id="statAdminDeclined" style="font-size: 18px; font-weight: 700; color: #ff6b6b;">0</div>
+              </div>
+            </div>
+
+            <!-- Search input -->
+            <div style="margin-bottom: 10px;">
+              <input type="text" id="inputAdminSearchRsvp" placeholder="🔍 Buscar invitado por nombre..." style="width: 100%; font-size: 12px; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(212,175,55,0.3); border-radius: 8px; color: #fff;">
+            </div>
+
+            <!-- Table of Guests -->
+            <div style="max-height: 260px; overflow-y: auto; border: 1px solid rgba(212,175,55,0.2); border-radius: 8px;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                <thead>
+                  <tr style="background: rgba(212,175,55,0.12); color: var(--gold-light); text-align: left; font-size: 11px;">
+                    <th style="padding: 8px 10px;">Invitado</th>
+                    <th style="padding: 8px 10px;">Respuesta</th>
+                    <th style="padding: 8px 10px;">Pases</th>
+                    <th style="padding: 8px 10px;">Fecha</th>
+                    <th style="padding: 8px 10px; text-align: center;">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="adminRsvpTableBody">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+              <div id="adminRsvpEmptyState" style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 12px; display: none;">
+                No hay confirmaciones registradas todavía.
+              </div>
+            </div>
+          </div>
+
+          <div style="background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 14px; padding: 16px; margin-bottom: 16px;">
+            <h4 style="font-size: 13.5px; color: var(--gold-light); margin-bottom: 8px;">✏️ Modo de Edición Libre Total</h4>
+            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px;">
+              Como Administrador puedes editar todos los campos desde las pestañas de este panel o hacer clic directamente sobre cualquier título, nombre o texto dentro de la tarjeta de invitación para escribir lo que quieras. Todo se guarda automáticamente en la cuenta principal (Main User).
+            </p>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn-action btn-gold" id="btnLockGuestViewFromTab" style="flex: 1; justify-content: center; padding: 10px 16px;">
+                🔒 Bloquear y Ver como Invitado (Probar Invitación)
+              </button>
+            </div>
+          </div>
+
+          <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px; padding: 16px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <span style="font-size: 24px;">🛡️</span>
+              <h4 style="font-size: 13px; color: var(--gold-light); margin: 0;">Seguridad y Privacidad del Administrador</h4>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 8px;">
+              Tu contraseña de Administrador está protegida y encriptada. Nadie tiene acceso a ella ni existe ninguna opción en pantalla para cambiarla o agregarla, garantizando que únicamente tú puedas ingresar al perfil de administrador.
+            </p>
+            <div style="font-size: 11.5px; color: #25D366; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+              <span>✓</span> Perfil protegido con contraseña secreta exclusiva
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Right Column: Interactive Smartphone Live Preview -->
+    <section class="preview-panel">
+      <!-- Toolbar Controls -->
+      <div class="preview-toolbar">
+        <button class="preview-toggle-btn active" id="btnViewPhone">📱 Vista Móvil</button>
+        <button class="preview-toggle-btn" id="btnViewFull">🖥️ Pantalla Completa</button>
+        <button class="preview-toggle-btn" id="btnReplayEnvelope">✉️ Cerrar Sobre</button>
+        <button class="preview-toggle-btn" id="btnPrintFromToolbar" title="Imprimir invitación">🖨️ Imprimir</button>
+        <button class="preview-toggle-btn" id="btnToolbarLangToggle" title="Cambiar idioma / Switch language">🌐 ES | EN</button>
+      </div>
+
+      <!-- Smartphone Chassis -->
+      <div class="smartphone-container" id="phoneContainer">
+        <div class="phone-notch">
+          <div class="phone-camera-lens"></div>
+        </div>
+
+        <div class="phone-viewport" id="phoneViewport">
+          <!-- Live Canvas for Particles -->
+          <canvas id="preview-particles-canvas"></canvas>
+
+          <!-- 1. VIRTUAL ENVELOPE (FIRST SCREEN) -->
+          <div class="virtual-envelope" id="virtualEnvelope">
+            <div class="envelope-monogram-top">INVITACIÓN DE BODA</div>
+            <div class="envelope-guest-badge" id="previewEnvelopeGuest">Para: Familia y Amigos Especiales · 2 Pases de Honor</div>
+            
+            <p style="font-family: var(--font-calligraphy); font-size: 38px; color: #fff; line-height: 1.1;" id="previewEnvelopeNames">
+              Gina & One
+            </p>
+            <p style="font-size: 13px; color: var(--gold-light); margin-top: 6px;" id="previewEnvelopeDate">
+              24 de Octubre de 2026
+            </p>
+
+            <button class="envelope-wax-seal" id="btnOpenWaxSeal" title="Toca el sello para abrir la invitación">
+              <div class="seal-initials" id="previewSealInitials">G & O</div>
+              <div class="seal-sub">ABRIR</div>
+            </button>
+
+            <div class="envelope-tap-instruction">✨ TOCA EL SELLO DORADO PARA ABRIR ✨</div>
+          </div>
+
+          <!-- 2. INVITATION CARD (REVEALED ON OPEN) -->
+          <div class="card-content-wrapper" id="invitationContent">
+            <!-- Header Section -->
+            <div class="inv-header">
+              <div class="inv-preheader" id="previewPreheader">NUESTRA BODA</div>
+              <div class="inv-blessing-text" id="previewParentGreeting">
+                Con la bendición de Dios y de nuestras familias
+              </div>
+              <div class="inv-couple-names" id="previewCoupleNames">
+                Gina <span>&</span> One
+              </div>
+              <div class="inv-wedding-date-line" id="previewCardDate">
+                Sábado, 24 de Octubre de 2026
+              </div>
+              <p class="inv-quote" id="previewQuote">
+                “El amor no se mira con los ojos, sino con el alma... Y hoy queremos celebrar el inicio de nuestra historia contigo.”
+              </p>
+            </div>
+
+            <!-- Integrated Luxury Guest Presentation Banner (Part of the same presentation) -->
+            <div class="inv-guest-presentation" id="previewGuestCard">
+              <div class="inv-guest-ornament" id="previewGuestOrnament">✦ INVITACIÓN PERSONAL ✦</div>
+              <div class="inv-guest-honor-label" id="previewGuestHonorLabel">Tenemos el honor de invitar a</div>
+              <div class="inv-guest-name-display" id="previewGuestName">Familia y Amigos Especiales</div>
+              <div class="inv-guest-details-divider"></div>
+              <div class="inv-guest-badges-row">
+                <span class="inv-guest-detail-text" id="previewGuestPasses">2 Pases de Honor</span>
+                <span class="inv-guest-dot" id="previewGuestDot">•</span>
+                <span class="inv-guest-detail-text" id="previewGuestTable">Mesa Principal VIP</span>
+              </div>
+              <div class="inv-guest-gratitude" id="previewGuestGratitude">
+                “ Gracias por tu compañía ”
+              </div>
+              <!-- Guest Direct Actions: Print & Download My Invitation -->
+              <div class="card-guest-actions" style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(212, 175, 55, 0.35); display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="btn-card-action" id="btnGuestBannerPrint" style="font-size: 11px; padding: 6px 12px;">
+                  🖨️ <span id="lblGuestBannerPrint">Imprimir Mi Invitación</span>
+                </button>
+                <button type="button" class="btn-card-action btn-card-action-gold" id="btnGuestBannerPdf" style="font-size: 11px; padding: 6px 12px;">
+                  📄 <span id="lblGuestBannerPdf">Descargar PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pantalla 1 (Arriba): Foto de Presentación Fija de los Novios -->
+            <div class="inv-media-card interactive-photo-card" id="previewPhotoCard" title="Foto fija de presentación de los novios">
+              <div class="media-card-title-badge">📷 Foto de Presentación</div>
+              <img src="/assets/couple.jpg" alt="Foto de Novios" id="previewCoupleImg">
+              <button type="button" class="btn-change-photo-overlay" id="btnChangePhotoFromPreview">
+                📷 Cambiar foto
+              </button>
+            </div>
+
+            <!-- Pantalla 2 (Abajo): Video Animado con Fotos de mi Elección -->
+            <div class="inv-media-card video-media-card" id="previewVideoContainer">
+              <div class="media-card-title-badge">🎞️ Video Romántico con Fotos</div>
+              <video id="previewVideoPlayer" controls playsinline></video>
+              <div class="slideshow-canvas-wrapper" id="previewSlideshowWrapper" style="display: none; position: relative;">
+                <canvas id="previewSlideshowCanvas" width="720" height="405" style="width: 100%; height: auto; display: block; border-radius: 12px; background: #000;"></canvas>
+                <div class="pres-photo-caption-overlay" id="previewVideoCaption" style="display: none;"></div>
+              </div>
+            </div>
+
+            <!-- Countdown Timer Card -->
+            <div class="inv-countdown-card">
+              <h4 id="previewCountdownTitle">TIEMPO PARA EL GRAN DÍA</h4>
+              <div class="countdown-digits">
+                <div class="countdown-box"><div class="countdown-num" id="pvDays">00</div><div class="countdown-txt">Días</div></div>
+                <div class="countdown-box"><div class="countdown-num" id="pvHours">00</div><div class="countdown-txt">Horas</div></div>
+                <div class="countdown-box"><div class="countdown-num" id="pvMins">00</div><div class="countdown-txt">Min</div></div>
+                <div class="countdown-box"><div class="countdown-num" id="pvSecs">00</div><div class="countdown-txt">Seg</div></div>
+              </div>
+            </div>
+
+            <!-- Ceremony Location -->
+            <div class="inv-event-card">
+              <div class="event-icon">⛪</div>
+              <h3 id="previewCeremonyTitle">Ceremonia Religiosa</h3>
+              <div class="place-name" id="previewCeremonyPlace">Catedral Basílica Metropolitana</div>
+              <div class="place-address" id="previewCeremonyAddress">Av. Independencia #100, Centro Histórico</div>
+              <div class="event-date-badge" id="previewCeremonyDate">Fecha: Sábado, 24 de Octubre de 2026</div>
+              <div class="event-time-badge" id="previewCeremonyTime">Hora: 16:00 hrs</div>
+              <div>
+                <a href="https://maps.google.com" target="_blank" class="btn-open-maps" id="previewCeremonyMapLink">
+                  📍 Ver Mapa en Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Reception Location -->
+            <div class="inv-event-card">
+              <div class="event-icon">🥂</div>
+              <h3 id="previewReceptionTitle">Recepción & Fiesta</h3>
+              <div class="place-name" id="previewReceptionPlace">Hacienda Real Los Jardines</div>
+              <div class="place-address" id="previewReceptionAddress">Carretera Nacional Km 12.5, Jardín Real</div>
+              <div class="event-date-badge" id="previewReceptionDate">Fecha: Sábado, 24 de Octubre de 2026</div>
+              <div class="event-time-badge" id="previewReceptionTime">Hora: 18:30 hrs</div>
+              <div>
+                <a href="https://maps.google.com" target="_blank" class="btn-open-maps" id="previewReceptionMapLink">
+                  📍 Ver Mapa en Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Itinerary Timeline -->
+            <div class="inv-itinerary-card">
+              <h3 id="previewItineraryTitle">Itinerario del Día</h3>
+              <div class="itinerary-row">
+                <div class="itinerary-time" id="pvItinT1">16:00</div>
+                <div class="itinerary-label" id="pvItinL1">Ceremonia Religiosa</div>
+              </div>
+              <div class="itinerary-row">
+                <div class="itinerary-time" id="pvItinT2">17:30</div>
+                <div class="itinerary-label" id="pvItinL2">Cóctel de Bienvenida & Fotos</div>
+              </div>
+              <div class="itinerary-row">
+                <div class="itinerary-time" id="pvItinT3">19:00</div>
+                <div class="itinerary-label" id="pvItinL3">Banquete Nupcial</div>
+              </div>
+              <div class="itinerary-row">
+                <div class="itinerary-time" id="pvItinT4">20:30</div>
+                <div class="itinerary-label" id="pvItinL4">Primer Vals de los Novios</div>
+              </div>
+              <div class="itinerary-row">
+                <div class="itinerary-time" id="pvItinT5">21:00</div>
+                <div class="itinerary-label" id="pvItinL5">Gran Fiesta y Brindis</div>
+              </div>
+            </div>
+
+            <!-- Dress Code Card -->
+            <div class="inv-info-card">
+              <h4 id="previewDressCodeTitle">Código de Vestimenta</h4>
+              <p><strong id="previewDressCode">Formal Riguroso</strong></p>
+              <p style="margin-top: 4px; font-size: 11.5px; display: none;" id="previewSpecialNotes"></p>
+            </div>
+
+            <!-- RSVP Confirmation Box -->
+            <div class="inv-rsvp-card">
+              <h3 id="previewRsvpTitle">Confirmación de Asistencia</h3>
+              <div class="deadline">Favor de confirmar antes del <span id="previewRsvpDeadline">01 de Octubre de 2026</span></div>
+
+              <!-- Guest Direct Attendance Options (Confirm or Decline) -->
+              <div class="card-rsvp-choices">
+                <button type="button" class="btn-card-choice active" id="btnCardRsvpYes" data-choice="yes">
+                  ✅ <span id="lblCardRsvpYes">Sí Asistiré</span>
+                </button>
+                <button type="button" class="btn-card-choice" id="btnCardRsvpNo" data-choice="no">
+                  ❌ <span id="lblCardRsvpNo">No Podré Asistir</span>
+                </button>
+              </div>
+              <div id="cardRsvpStatusBadge" class="card-rsvp-status-badge status-yes">
+                ✨ ¡Asistencia confirmada con alegría! Nos vemos en la boda.
+              </div>
+
+              <!-- WhatsApp Notification Button -->
+              <button class="btn-rsvp-whatsapp" id="btnPreviewRsvp">
+                <span id="btnPreviewRsvpText">💬 Enviar Confirmación por WhatsApp</span>
+              </button>
+
+              <!-- Guest Invitation Actions: Print & Download PDF -->
+              <div class="card-guest-actions">
+                <button type="button" class="btn-card-action" id="btnCardPrint">
+                  🖨️ <span id="lblCardPrint">Imprimir Mi Invitación</span>
+                </button>
+                <button type="button" class="btn-card-action btn-card-action-gold" id="btnCardPdf">
+                  📄 <span id="lblCardPdf">Descargar PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Website & QR Code Card for Guests -->
+            <div class="inv-website-card" id="previewWebsiteCard" style="background: rgba(255, 255, 255, 0.04); border: 1.5px solid var(--inv-border); border-radius: 16px; padding: 18px 14px; margin-bottom: 24px; text-align: center;">
+              <div id="previewWebsiteCardTitle" style="font-family: var(--font-cinzel); font-size: 12.5px; font-weight: 700; color: var(--inv-accent); letter-spacing: 1.5px; margin-bottom: 6px;">
+                🌐 NUESTRA PÁGINA WEB OFICIAL
+              </div>
+              <p id="previewWebsiteCardDesc" style="font-size: 11.5px; color: var(--inv-text-muted); margin-bottom: 12px; line-height: 1.4;">
+                Escanea el código QR con la cámara de tu celular o entra directamente desde el enlace:
+              </p>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px;">
+                <img id="previewWebsiteQrImg" style="width: 120px; height: 120px; border-radius: 8px; border: 2px solid var(--inv-accent); padding: 4px; background: #fff;" alt="Código QR de Invitación">
+                <a href="https://nuestraboda-gina-y-one.com" target="_blank" id="previewWebsiteLink" style="font-size: 12.5px; font-weight: 600; color: var(--gold-light); text-decoration: underline; word-break: break-all;">
+                  https://nuestraboda-gina-y-one.com
+                </a>
+              </div>
+              <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+                <a href="https://nuestraboda-gina-y-one.com" target="_blank" class="btn-action btn-gold btn-sm" id="btnOpenWebsiteDirect" style="font-size: 11.5px; text-decoration: none;">
+                  🌐 Abrir Página Web
+                </a>
+                <button type="button" class="btn-action btn-outline btn-sm" id="btnPrintFromWebCard" style="font-size: 11.5px;">
+                  🖨️ Imprimir Invitación
+                </button>
+              </div>
+            </div>
+
+            <div style="text-align: center; font-family: var(--font-calligraphy); font-size: 34px; color: var(--inv-accent); margin-bottom: 30px;" id="previewFooterSign">
+              Gina & One
+            </div>
+          </div>
+
+          <!-- Floating Audio Control Button -->
+          <button class="inv-floating-audio-btn" id="btnPreviewAudioToggle" title="Pausar / Reproducir Música">
+            🎵
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Administrator Password Authentication Modal (Password completely hidden from guests) -->
+  <div class="modal-backdrop" id="adminAuthModal" style="display: none;">
+    <div class="modal-card admin-auth-card">
+      <div style="font-size: 38px; margin-bottom: 6px;">👑</div>
+      <h3 style="font-family: var(--font-cinzel); font-size: 17px; color: var(--gold-light); letter-spacing: 1px;">PERFIL DEL ADMINISTRADOR</h3>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px; margin-bottom: 16px;">
+        Acceso exclusivo para el usuario principal (Main User). Ingresa tu contraseña secreta para desbloquear la edición total.
+      </p>
+
+      <form id="adminLoginForm" autocomplete="off">
+        <div class="form-group" style="text-align: left; margin-bottom: 14px;">
+          <label for="inputAdminLoginPassword">Contraseña de Administrador:</label>
+          <input type="password" id="inputAdminLoginPassword" autocomplete="off" placeholder="••••••••" required style="letter-spacing: 3px; text-align: center; font-size: 16px;">
+          <div id="adminLoginError" style="display: none; color: #ff6b6b; font-size: 11.5px; margin-top: 6px; text-align: center; font-weight: 600;">
+            Contraseña incorrecta. Acceso exclusivo para el administrador.
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
+          <button type="button" class="btn-action btn-outline" id="btnCancelAdminLogin" style="flex: 1; justify-content: center;">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-action btn-gold" id="btnSubmitAdminLogin" style="flex: 1.4; justify-content: center;">
+            🔓 Entrar al Perfil Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Video Export Progress Modal -->
+  <div class="modal-backdrop" id="videoExportModal" style="display: none;">
+    <div class="modal-card">
+      <div style="font-size: 36px; margin-bottom: 8px;">🎬</div>
+      <h3 style="font-family: var(--font-cinzel); font-size: 17px; color: var(--gold-light);">GENERANDO VIDEO MP4 ANIMADO</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;" id="videoExportStatus">
+        Preparando escenas, tipografías y música...
+      </p>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="videoProgressBar"></div>
+      </div>
+      <div style="font-size: 13px; font-weight: 700; color: var(--gold-primary);" id="videoProgressPercent">0%</div>
+
+      <p style="font-size: 11px; color: #887a6d; margin-top: 14px;">
+        Por favor espera unos segundos mientras renderizamos tu invitación en formato vertical para WhatsApp y redes sociales.
+      </p>
+    </div>
+  </div>
+
+  <!-- Smartphone Entry Screen Modal (Bilingual & Attendance) -->
+  <div class="modal-backdrop smartphone-entry-backdrop" id="smartphoneEntryModal" style="display: flex;">
+    <div class="modal-card smartphone-entry-card">
+      <div class="entry-card-header">
+        <div class="entry-rings-icon">💍</div>
+        <h3 class="entry-brand-title" id="entryBrandTitle">ELEGANCE NUPCIAL</h3>
+        <p class="entry-brand-sub" id="entryBrandSub">Bienvenido a nuestra boda · Welcome to our wedding</p>
+        <div class="entry-monogram" id="entryMonogram">Gina & One</div>
+      </div>
+
+      <!-- Language Selection Buttons -->
+      <div class="entry-section">
+        <label class="entry-section-label" id="entryLangLabel">1. Selecciona tu idioma / Select your language:</label>
+        <div class="entry-lang-group">
+          <button type="button" class="entry-lang-btn active" id="btnSelectLangEs" data-lang="es">
+            <span class="flag-icon">🇪🇸</span> Español
+          </button>
+          <button type="button" class="entry-lang-btn" id="btnSelectLangEn" data-lang="en">
+            <span class="flag-icon">🇺🇸</span> English
+          </button>
+        </div>
+      </div>
+
+      <!-- Guest Identification & Attendance -->
+      <div class="entry-section">
+        <label class="entry-section-label" for="entryGuestNameInput" id="entryGuestLabel">2. Ingresa tu nombre o apellido:</label>
+        <input type="text" id="entryGuestNameInput" class="entry-text-input" placeholder="Ej: Familia Morales Hernández / John Smith">
+      </div>
+
+      <div class="entry-section">
+        <label class="entry-section-label" id="entryRsvpLabel">3. ¿Nos acompañarás en este día tan especial?</label>
+        <div class="entry-rsvp-group">
+          <button type="button" class="entry-rsvp-choice active" id="btnEntryRsvpYes" data-attending="yes">
+            <span class="choice-icon">✅</span> <span id="entryRsvpYesText">Sí, asistiré con alegría</span>
+          </button>
+          <button type="button" class="entry-rsvp-choice" id="btnEntryRsvpNo" data-attending="no">
+            <span class="choice-icon">❌</span> <span id="entryRsvpNoText">Lo siento, no podré asistir</span>
+          </button>
+        </div>
+        <div class="entry-passes-row" style="margin-top: 10px;">
+          <label for="entryGuestPassesSelect" id="entryPassesLabel" style="font-size: 11.5px; color: var(--gold-light);">Pases reservados:</label>
+          <select id="entryGuestPassesSelect" class="entry-select">
+            <option value="1 Pase de Honor">1 Pase / 1 Pass</option>
+            <option value="2 Pases de Honor" selected>2 Pases / 2 Passes</option>
+            <option value="3 Pases de Honor">3 Pases / 3 Passes</option>
+            <option value="4 Pases de Honor">4 Pases / 4 Passes</option>
+            <option value="5 Pases de Honor">5 Pases / 5 Passes</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="entry-actions-container">
+        <button type="button" class="btn-action btn-gold btn-entry-open" id="btnEnterInvitation">
+          ✨ <span id="entryOpenBtnText">Abrir Mi Invitación</span>
+        </button>
+        <div class="entry-secondary-actions">
+          <button type="button" class="btn-action btn-outline btn-entry-sm" id="btnEntryPrint">
+            🖨️ <span id="entryPrintBtnText">Imprimir</span>
+          </button>
+          <button type="button" class="btn-action btn-outline btn-entry-sm" id="btnEntryDownloadPdf">
+            📄 <span id="entryPdfBtnText">Descargar PDF</span>
+          </button>
+        </div>
+
+        <!-- Administrator Access from the Main Smartphone Menu -->
+        <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(212, 175, 55, 0.2); text-align: center;">
+          <button type="button" class="btn-entry-admin-link" id="btnEntryAdminLogin">
+            👑 <span id="entryAdminBtnText">Usuario Administrador</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING 2-MINUTE VIDEO & MUSIC PRESENTATION PILL -->
+  <div class="presentation-playing-pill" id="presentationPlayingPill" style="display: none;">
+    <span class="pill-dot"></span>
+    <span id="presentationPillText">🎵 Video y Música Nupcial</span>
+    <span class="pill-timer" id="presentationPillTimer">2:00</span>
+    <button type="button" class="pill-pause-btn" id="btnTogglePresentationPlay" title="Pausar / Reanudar">⏸️</button>
+  </div>
+
+  <!-- 2-MINUTE PRESENTATION COMPLETION MODAL -->
+  <div class="modal-backdrop presentation-end-backdrop" id="presentationEndModal" style="display: none;">
+    <div class="modal-card presentation-end-card">
+      <div class="pres-end-icon" id="presEndIcon" style="font-size: 40px; margin-bottom: 8px;">💍✨</div>
+      <h3 class="pres-end-title" id="presEndTitle" style="font-family: var(--font-serif); color: var(--gold-light); font-size: 21px; margin-bottom: 10px; line-height: 1.35;">
+        ¡Gracias por confirmar tu asistencia!
+      </h3>
+      <p class="pres-end-msg" id="presEndMsg" style="font-size: 13px; color: var(--text-light); line-height: 1.5; margin-bottom: 16px;">
+        Esperamos con alegría celebrar este día tan especial contigo.
+      </p>
+
+      <!-- If guest has not answered yet, show prompt choices here -->
+      <div id="presEndPromptChoices" style="display: none; margin-bottom: 16px; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 12px; padding: 12px;">
+        <p id="presEndPromptQuestion" style="font-size: 12px; color: var(--gold-light); margin-bottom: 10px; font-weight: 600;">¿Nos acompañarás en este día tan especial?</p>
+        <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="btn-action btn-gold btn-sm" id="btnPresPromptYes" style="font-weight: 700;">
+            ✅ Sí Asistiré
+          </button>
+          <button type="button" class="btn-action btn-outline btn-sm" id="btnPresPromptNo" style="border-color: #ff6b6b; color: #ff6b6b;">
+            ❌ No Podré Asistir
+          </button>
+        </div>
+      </div>
+
+      <!-- If guest answered 'no', allow changing to 'yes' -->
+      <div id="presEndChangeBox" style="display: none; margin-bottom: 14px;">
+        <button type="button" class="btn-action btn-gold btn-sm" id="btnPresChangeToYes" style="width: 100%; justify-content: center; font-size: 12px;">
+          ✨ Cambiar a "Sí Asistiré"
+        </button>
+      </div>
+
+      <!-- DEDICATED QR & WEBSITE LINK SECTION -->
+      <div class="pres-end-qr-box" style="background: rgba(255, 255, 255, 0.05); border: 1.5px solid var(--gold-primary); border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: center;">
+        <div id="presEndQrTitle" style="font-family: var(--font-cinzel); font-size: 11.5px; font-weight: 700; color: var(--gold-light); letter-spacing: 1.5px; margin-bottom: 6px;">
+          🌐 PÁGINA WEB & CÓDIGO QR OFICIAL
+        </div>
+        <p id="presEndQrDesc" style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4;">
+          Escanea el código QR con tu celular o pulsa el enlace para abrir nuestra página web:
+        </p>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <img id="presEndQrImg" style="width: 125px; height: 125px; border-radius: 8px; border: 1.5px solid #d4af37; background: #fff; padding: 4px;" alt="Código QR de la Boda">
+          <a href="https://nuestraboda-gina-y-one.com" target="_blank" id="presEndDomainLink" style="font-size: 13px; font-weight: 700; color: var(--gold-light); text-decoration: underline; word-break: break-all;">
+            https://nuestraboda-gina-y-one.com
+          </a>
+        </div>
+      </div>
+
+      <!-- Action Buttons (Print with exact same presentation & PDF) -->
+      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 6px;">
+        <button type="button" class="btn-action btn-gold btn-sm" id="btnPresPrint" style="font-size: 11.5px; font-weight: 700;">
+          🖨️ <span id="lblPresPrint">Imprimir Invitación</span>
+        </button>
+        <button type="button" class="btn-action btn-outline btn-sm" id="btnPresPdf" style="font-size: 11.5px;">
+          📄 <span id="lblPresPdf">Descargar PDF para Imprimir</span>
+        </button>
+        <button type="button" class="btn-action btn-outline btn-sm" id="btnPresContinue" style="font-size: 11.5px;">
+          💌 <span id="lblPresContinue">Ver Detalles en la Web</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GUÍA DE PUBLICACIÓN EN DOMINIO PROPIO O WEB PÚBLICA -->
+  <div class="modal-backdrop" id="domainGuideModal" style="display: none; z-index: 10000;">
+    <div class="modal-card domain-guide-card" style="max-width: 620px; width: 92%; max-height: 90vh; overflow-y: auto; text-align: left; padding: 24px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 28px;">🌐</span>
+          <div>
+            <h3 style="font-family: var(--font-cinzel); font-size: 16px; color: var(--gold-light); margin: 0;">PUBLICAR EN TU DOMINIO WEB</h3>
+            <p style="font-size: 11px; color: var(--text-muted); margin: 2px 0 0 0;">Opciones fáciles para tener tu invitación online bajo tu propio nombre de dominio</p>
+          </div>
+        </div>
+        <button type="button" class="btn-action btn-outline btn-sm" id="btnCloseDomainGuideModal" style="padding: 4px 10px; font-size: 14px;">✕</button>
+      </div>
+
+      <div class="domain-guide-intro" style="background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+        <p style="font-size: 12.5px; color: var(--text-light); line-height: 1.5; margin: 0;">
+          💡 <strong>¡El código QR de tu video llevará a tus invitados a la dirección que elijas!</strong><br>
+          Puedes subir la invitación a tu propio hosting con dominio (ej. <em>www.tudominio.com</em>) o utilizar hosting gratuito con tu dominio personalizado.
+        </p>
+      </div>
+
+      <!-- Opción 1: Hosting propio -->
+      <div class="domain-option-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 14px; margin-bottom: 14px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <span style="font-size: 20px;">🏢</span>
+          <h4 style="font-size: 13.5px; color: var(--gold-light); margin: 0;">Opción 1: Tu Propio Hosting / cPanel (Hostinger, GoDaddy, Bluehost, etc.)</h4>
+        </div>
+        <ol style="font-size: 12px; color: var(--text-muted); line-height: 1.6; padding-left: 20px; margin: 0 0 10px 0;">
+          <li>Haz clic abajo en <strong>"Descargar Archivo Web (.html)"</strong>.</li>
+          <li>Ingresa al administrador de archivos (File Manager o cPanel) de tu proveedor de hosting.</li>
+          <li>Sube el archivo dentro de la carpeta principal <code>public_html</code> y renómbralo a <code>index.html</code>.</li>
+          <li>¡Listo! Tu invitación estará disponible de inmediato en <code>https://tudominio.com</code>.</li>
+        </ol>
+      </div>
+
+      <!-- Opción 2: Netlify / Vercel gratuito con dominio personalizado -->
+      <div class="domain-option-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 14px; margin-bottom: 14px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <span style="font-size: 20px;">⚡</span>
+          <h4 style="font-size: 13.5px; color: var(--gold-light); margin: 0;">Opción 2: Hosting Gratis con Dominio Personalizado (Netlify Drop)</h4>
+        </div>
+        <ol style="font-size: 12px; color: var(--text-muted); line-height: 1.6; padding-left: 20px; margin: 0 0 10px 0;">
+          <li>Descarga el archivo web interactivo.</li>
+          <li>Crea una carpeta llamada <code>mi-boda</code> y coloca el archivo descargado dentro como <code>index.html</code>.</li>
+          <li>Entra gratis en tu navegador a <a href="https://app.netlify.com/drop" target="_blank" style="color: var(--gold-primary); text-decoration: underline;">app.netlify.com/drop</a> y arrastra la carpeta.</li>
+          <li>En la sección <em>Domain Management</em>, agrega tu dominio propio (ej: <code>boda-gina-y-one.com</code>) y apunta los DNS. ¡Incluye certificado SSL HTTPS gratis!</li>
+        </ol>
+      </div>
+
+      <!-- Opción 3: Compartir enlace directo en red local / IP actual -->
+      <div class="domain-option-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <span style="font-size: 20px;">📱</span>
+          <h4 style="font-size: 13.5px; color: var(--gold-light); margin: 0;">Opción 3: Enlace Directo Actual para Celulares y Red</h4>
+        </div>
+        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0 0 8px 0;">
+          Mientras esta aplicación esté corriendo en tu computadora, tus invitados conectados al mismo Wi-Fi pueden entrar a:
+        </p>
+        <div style="background: rgba(0, 0, 0, 0.4); border: 1px dashed var(--gold-primary); border-radius: 8px; padding: 8px 12px; font-family: monospace; font-size: 13px; color: #ffd875; display: flex; justify-content: space-between; align-items: center;">
+          <span id="txtLocalIpLink">http://192.168.1.207:3000/</span>
+          <button type="button" class="btn-action btn-outline btn-sm" id="btnCopyLocalIpLink" style="padding: 2px 8px; font-size: 11px;">Copiar</button>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+        <button type="button" class="btn-action btn-gold" id="btnDownloadWebFileFromGuide" style="padding: 10px 18px; font-size: 12.5px;">
+          📦 Descargar Archivo Web (.html) para tu Dominio
+        </button>
+        <button type="button" class="btn-action btn-outline" id="btnCloseDomainGuideModal2" style="padding: 10px 16px; font-size: 12.5px;">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED SINGLE-SHEET PRINTABLE INVITATION (1 HOJA CON MARCO DE FLORES ROJAS Y DORADAS Y LETRAS NEGRAS ELEGANTES) -->
+  <div class="printable-single-sheet" id="printableSingleSheet">
+    <!-- SVG Vector Red Roses & Gold Floral Corner Garlands -->
+    <svg class="print-corner-floral top-left" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="redRose1" cx="45%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#ff4d6d"/>
+          <stop offset="40%" stop-color="#c9182b"/>
+          <stop offset="85%" stop-color="#800010"/>
+          <stop offset="100%" stop-color="#4a0008"/>
+        </radialGradient>
+        <radialGradient id="redRose2" cx="45%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#ff758f"/>
+          <stop offset="50%" stop-color="#a30d22"/>
+          <stop offset="100%" stop-color="#59000a"/>
+        </radialGradient>
+        <linearGradient id="goldFiligree" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fceda2"/>
+          <stop offset="50%" stop-color="#d4af37"/>
+          <stop offset="100%" stop-color="#8c6d1f"/>
+        </linearGradient>
+        <linearGradient id="greenLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2d5a27"/>
+          <stop offset="100%" stop-color="#142e12"/>
+        </linearGradient>
+      </defs>
+      <!-- Gold Corner Flourish & Border Lines -->
+      <path d="M 12 12 Q 12 80 45 105 Q 65 120 95 125 Q 70 110 65 85 Q 60 45 12 12 Z" fill="none" stroke="url(#goldFiligree)" stroke-width="2.5"/>
+      <path d="M 12 12 L 12 135 M 12 12 L 135 12" stroke="url(#goldFiligree)" stroke-width="2.5" fill="none"/>
+      <path d="M 22 22 L 22 120 M 22 22 L 120 22" stroke="url(#goldFiligree)" stroke-width="1.2" fill="none"/>
+      <circle cx="12" cy="12" r="5" fill="url(#goldFiligree)"/>
+      <path d="M 35 35 Q 75 25 110 40 Q 130 50 145 35" fill="none" stroke="url(#goldFiligree)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 35 35 Q 25 75 40 110 Q 50 130 35 145" fill="none" stroke="url(#goldFiligree)" stroke-width="2" stroke-linecap="round"/>
+      <!-- Emerald & Gold Leaves -->
+      <path d="M 50 50 Q 80 30 95 55 Q 75 70 50 50 Z" fill="url(#greenLeaf)" stroke="url(#goldFiligree)" stroke-width="1.2"/>
+      <path d="M 50 50 Q 30 80 55 95 Q 70 75 50 50 Z" fill="url(#greenLeaf)" stroke="url(#goldFiligree)" stroke-width="1.2"/>
+      <path d="M 75 25 Q 105 15 115 35 Q 95 45 75 25 Z" fill="url(#greenLeaf)" stroke="url(#goldFiligree)" stroke-width="1"/>
+      <path d="M 25 75 Q 15 105 35 115 Q 45 95 25 75 Z" fill="url(#greenLeaf)" stroke="url(#goldFiligree)" stroke-width="1"/>
+      <!-- Rosebuds -->
+      <circle cx="95" cy="35" r="14" fill="url(#redRose2)"/>
+      <path d="M 86 35 C 86 26 104 26 104 35 C 104 44 86 44 86 35 Z" fill="#70000e"/>
+      <circle cx="95" cy="35" r="5" fill="#ffd700" opacity="0.8"/>
+      <circle cx="35" cy="95" r="14" fill="url(#redRose2)"/>
+      <path d="M 26 95 C 26 86 44 86 44 95 C 44 104 26 104 26 95 Z" fill="#70000e"/>
+      <circle cx="35" cy="95" r="5" fill="#ffd700" opacity="0.8"/>
+      <!-- Main Central Red Rose -->
+      <circle cx="58" cy="58" r="26" fill="url(#redRose1)"/>
+      <path d="M 38 58 C 38 42 78 42 78 58 C 78 74 38 74 38 58 Z" fill="#940b1e" opacity="0.85"/>
+      <path d="M 45 52 C 48 42 68 42 71 52 C 73 62 43 62 45 52 Z" fill="#bf1329"/>
+      <path d="M 50 64 C 54 72 66 72 70 64 C 72 58 48 58 50 64 Z" fill="#dc2626"/>
+      <circle cx="58" cy="56" r="6" fill="#ffd700" opacity="0.9"/>
+    </svg>
+
+    <svg class="print-corner-floral top-right" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 12 12 Q 12 80 45 105 Q 65 120 95 125 Q 70 110 65 85 Q 60 45 12 12 Z" fill="none" stroke="url(#goldFiligree)" stroke-width="2.5"/>
+      <path d="M 12 12 L 12 135 M 12 12 L 135 12" stroke="url(#goldFiligree)" stroke-width="2.5" fill="none"/>
+      <path d="M 22 22 L 22 120 M 22 22 L 120 22" stroke="url(#goldFiligree)" stroke-width="1.2" fill="none"/>
+      <circle cx="12" cy="12" r="5" fill="url(#goldFiligree)"/>
+      <path d="M 35 35 Q 75 25 110 40 Q 130 50 145 35" fill="none" stroke="url(#goldFiligree)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 35 35 Q 25 75 40 110 Q 50 130 35 145" fill="none" stroke="url(#goldFiligree)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 50 50 Q 80 30 95 55 Q 75 70 50 50 Z" fill="url(#greenLeaf)" stroke="url(#goldFiligree)" stroke-width="1.2"/>
+      <path d="M 50 50 Q 30 80 55 95 Q 70 75 50 50 Z" fill="url(#greenLeaf)" stroke="url(#goldFiligree)" stroke-width="1.2"/>
+      <circle cx="95" cy="35" r="14" fill="url(#redRose2)"/>
+      <path d="M 86 35 C 86 26 104 26 104 35 C 104 44 86 44 86 35 Z" fill="#70000e"/>
+      <circle cx="95" cy="35" r="5" fill="#ffd700" opacity="0.8"/>
+      <circle cx="35" cy="95" r="14" fill="url(#redRose2)"/>
+      <path d="M 26 95 C 26 86 44 86 44 95 C 44 104 26 104 26 95 Z" fill="#70000e"/>
+      <circle cx="35" cy="95" r="5" fill="#ffd700" opacity="0.8"/>
+      <circle cx="58" cy="58" r="26" fill="url(#redRose1)"/>
+      <path d="M 38 58 C 38 42 78 42 78 58 C 78 74 38 74 38 58 Z" fill="#940b1e" opacity="0.85"/>
+      <path d="M 45 52 C 48 42 68 42 71 52 C 73 62 43 62 45 52 Z" fill="#bf1329"/>
+      <path d="M 50 64 C 54 72 66 72 70 64 C 72 58 48 58 50 64 Z" fill="#dc2626"/>
+      <circle cx="58" cy="56" r="6" fill="#ffd700" opacity="0.9"/>
+    </svg>
+
+    <svg class="print-corner-floral bottom-left" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 12 12 Q 12 80 45 105 Q 65 120 95 125 Q 70 110 65 85 Q 60 45 12 12 Z" fill="none" stroke="url(#goldFiligree)" stroke-width="2.5"/>
+      <path d="M 12 12 L 12 135 M 12 12 L 135 12" stroke="url(#goldFiligree)" stroke-width="2.5" fill="none"/>
+      <path d="M 22 22 L 22 120 M 22 22 L 120 22" stroke="url(#goldFiligree)" stroke-width="1.2" fill="none"/>
+      <circle cx="12" cy="12" r="5" fill="url(#goldFiligree)"/>
+      <path d="M 35 35 Q 75 25 110 40 Q 130 50 145 35" fill="none" stroke="url(#goldFiligree)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 35 35 Q 25 75 40 110 Q 50 130 35 145" fill="none" stroke="url(#goldFiligree)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 50 50 Q 80 30 95 55 Q 75 70 50 50 Z" fill="url(#greenLeaf)" stroke="url(#goldFiligree)" stroke-width="1.2"/>
+      <path d="M 50 50 Q 30 80 55 95 Q 70 75 50 50 Z" fill="url(#greenLeaf)" stroke="url(#goldFiligree)" stroke-width="1.2"/>
+      <circle cx="95" cy="35" r="14" fill="url(#redRose2)"/>
+      <path d="M 86 35 C 86 26 104 26 104 35 C 104 44 86 44 86 35 Z" fill="#70000e"/>
+      <circle cx="95" cy="35" r="5" fill="#ffd700" opacity="0.8"/>
+      <circle cx="35" cy="95" r="14" fill="url(#redRose2)"/>
+      <path d="M 26 95 C 26 86 44 86 44 95 C 44 104 26 104 26 95 Z" fill="#70000e"/>
+      <circle cx="35" cy="95" r="5" fill="#ffd700" opacity="0.8"/>
+      <circle cx="58" cy="58" r="26" fill="url(#redRose1)"/>
+      <path d="M 38 58 C 38 42 78 42 78 58 C 78 74 38 74 38 58 Z" fill="#940b1e" opacity="0.85"/>
+      <path d="M 45 52 C 48 42 68 42 71 52 C 73 62 43 62 45 52 Z" fill="#bf1329"/>
+      <path d="M 50 64 C 54 72 66 72 70 64 C 72 58 48 58 50 64 Z" fill="#dc2626"/>
+      <circle cx="58" cy="56" r="6" fill="#ffd700" opacity="0.9"/>
+    </svg>
+
+    <svg class="print-corner-floral bottom-right" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 12 12 Q 12 80 45 105 Q 65 120 95 125 Q 70 110 65 85 Q 60 45 12 12 Z" fill="none" stroke="url(#goldFiligree)" stroke-width="2.5"/>
+      <path d="M 12 12 L 12 135 M 12 12 L 135 12" stroke="url(#goldFiligree)" stroke-width="2.5" fill="none"/>
+      <path d="M 22 22 L 22 120 M 22 22 L 120 22" stroke="url(#goldFiligree)" stroke-width="1.2" fill="none"/>
+      <circle cx="12" cy="12" r="5" fill="url(#goldFiligree)"/>
+      <path d="M 35 35 Q 75 25 110 40 Q 130 50 145 35" fill="none" stroke="url(#goldFiligree)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 35 35 Q 25 75 40 110 Q 50 130 35 145" fill="none" stroke="url(#goldFiligree)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 50 50 Q 80 30 95 55 Q 75 70 50 50 Z" fill="url(#greenLeaf)" stroke="url(#goldFiligree)" stroke-width="1.2"/>
+      <path d="M 50 50 Q 30 80 55 95 Q 70 75 50 50 Z" fill="url(#greenLeaf)" stroke="url(#goldFiligree)" stroke-width="1.2"/>
+      <circle cx="95" cy="35" r="14" fill="url(#redRose2)"/>
+      <path d="M 86 35 C 86 26 104 26 104 35 C 104 44 86 44 86 35 Z" fill="#70000e"/>
+      <circle cx="95" cy="35" r="5" fill="#ffd700" opacity="0.8"/>
+      <circle cx="35" cy="95" r="14" fill="url(#redRose2)"/>
+      <path d="M 26 95 C 26 86 44 86 44 95 C 44 104 26 104 26 95 Z" fill="#70000e"/>
+      <circle cx="35" cy="95" r="5" fill="#ffd700" opacity="0.8"/>
+      <circle cx="58" cy="58" r="26" fill="url(#redRose1)"/>
+      <path d="M 38 58 C 38 42 78 42 78 58 C 78 74 38 74 38 58 Z" fill="#940b1e" opacity="0.85"/>
+      <path d="M 45 52 C 48 42 68 42 71 52 C 73 62 43 62 45 52 Z" fill="#bf1329"/>
+      <path d="M 50 64 C 54 72 66 72 70 64 C 72 58 48 58 50 64 Z" fill="#dc2626"/>
+      <circle cx="58" cy="56" r="6" fill="#ffd700" opacity="0.9"/>
+    </svg>
+
+    <!-- Single Sheet Printable Content Container -->
+    <div class="print-sheet-inner">
+      <div class="print-header-section">
+        <div class="print-preheader" id="printSheetPreheader">N U E S T R A   B O D A</div>
+        <div class="print-greeting" id="printSheetGreeting">Con la bendición de Dios y de nuestras familias</div>
+      </div>
+
+      <div class="print-names-section">
+        <h1 class="print-couple-names" id="printSheetCoupleNames">Gina & One</h1>
+        <p class="print-quote" id="printSheetQuote">“El amor no se mira con los ojos, sino con el alma...”</p>
+      </div>
+
+      <!-- Dedicated Couple Presentation Photo for Print & PDF -->
+      <div class="print-photo-section">
+        <div class="print-photo-frame">
+          <img id="printSheetPhoto" src="/assets/couple.jpg" alt="Foto de los Novios">
+        </div>
+      </div>
+
+      <!-- Guest Presentation Box with Name and "Gracias por tu compañía" -->
+      <div class="print-guest-box">
+        <div class="print-guest-badge-label">✦ INVITACIÓN PERSONAL DE HONOR ✦</div>
+        <div class="print-honor-invite">Tenemos el honor de invitar especialmente a:</div>
+        <div class="print-guest-name" id="printSheetGuestName">Familia y Amigos Especiales</div>
+        <div class="print-guest-passes" id="printSheetGuestPasses">2 Pases de Honor</div>
+        <div class="print-gratitude-banner" id="printSheetGratitude">
+          <span class="gratitude-flourish">❦</span> “ Gracias por tu compañía ” <span class="gratitude-flourish">❦</span>
+        </div>
+      </div>
+
+      <div class="print-date-section">
+        <div class="print-wedding-date" id="printSheetWeddingDate">Sábado, 24 de Octubre de 2026</div>
+      </div>
+
+      <!-- Ceremony & Reception Dual Columns -->
+      <div class="print-locations-grid">
+        <div class="print-loc-col">
+          <h4 class="print-loc-title">⛪ CEREMONIA RELIGIOSA</h4>
+          <div class="print-loc-place" id="printSheetCeremonyPlace">Catedral Basílica Metropolitana</div>
+          <div class="print-loc-addr" id="printSheetCeremonyAddress">Av. Independencia #100, Centro Histórico</div>
+          <div class="print-loc-date" id="printSheetCeremonyDate" style="font-weight: 700; color: #8B0000; font-size: 10.5pt; margin-top: 3px;">Fecha: Sábado, 24 de Octubre de 2026</div>
+          <div class="print-loc-time" id="printSheetCeremonyTime">Hora: 16:00 hrs</div>
+        </div>
+        <div class="print-loc-col">
+          <h4 class="print-loc-title">🥂 RECEPCIÓN & BANQUETE</h4>
+          <div class="print-loc-place" id="printSheetReceptionPlace">Hacienda Real Los Jardines</div>
+          <div class="print-loc-addr" id="printSheetReceptionAddress">Carretera Nacional Km 12.5, Jardín Real</div>
+          <div class="print-loc-date" id="printSheetReceptionDate" style="font-weight: 700; color: #8B0000; font-size: 10.5pt; margin-top: 3px;">Fecha: Sábado, 24 de Octubre de 2026</div>
+          <div class="print-loc-time" id="printSheetReceptionTime">Hora: 18:30 hrs</div>
+        </div>
+      </div>
+
+      <div class="print-details-section">
+        <div class="print-dresscode"><strong id="printSheetDressCode">CÓDIGO DE VESTIMENTA: FORMAL</strong></div>
+        <div class="print-notes" id="printSheetNotes" style="display: none;"></div>
+      </div>
+
+      <!-- QR Code & Official Domain on Single-Sheet Printout -->
+      <div class="print-qr-section" style="display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0; padding: 5px 14px; border: 1.5px solid #d4af37; border-radius: 8px; background: rgba(212, 175, 55, 0.04);">
+        <img id="printSheetQrImg" style="width: 58px; height: 58px; border: 1px solid #d4af37; background: #fff; padding: 2px;" alt="Código QR">
+        <div style="text-align: left;">
+          <div style="font-family: var(--font-cinzel); font-size: 8.5pt; font-weight: 700; color: #000;">INVITACIÓN DIGITAL INTERACTIVA</div>
+          <div style="font-family: var(--font-body); font-size: 7.5pt; color: #444;">Escanea con tu celular o visita en internet:</div>
+          <div style="font-family: var(--font-body); font-size: 8.5pt; font-weight: 700; color: #8c6d1f;" id="printSheetDomainText">nuestraboda-gina-y-one.com</div>
+        </div>
+      </div>
+
+      <div class="print-footer-section">
+        <div class="print-signature" id="printSheetSignature">Gina & One</div>
+        <div class="print-sub-gratitude">“ Gracias por tu compañía ”</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real-time Save Toast Indicator for Live Feedback -->
+  <div id="floatingSaveToast" class="floating-save-toast">
+    <span class="toast-icon">✓</span>
+    <span id="floatingSaveToastText">Guardado en tiempo real</span>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
