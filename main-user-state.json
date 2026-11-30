@@ -1,0 +1,175 @@
+{
+  "lang": "es",
+  "brideName": "Gina",
+  "groomName": "One",
+  "initials": "G & O",
+  "parentGreeting": "Dios Bendiga Nuestro Amor, Nuestro Hogar y a Nustra Famila",
+  "quote": "El amor no se mira con los ojos, sino con el alma... No es solo un sentimiento, también es una elección diaria, un camino que caminas en compañía y sobre todo la mayor bendicion de Dios .",
+  "guestName": "Familia y Amigos Especiales",
+  "guestPasses": "2 Pases de Honor",
+  "guestTable": "Mesa Principal VIP",
+  "weddingDateText": "Viernes 18 de Diciembre 2026",
+  "receptionDateText": "Sábado, 19 de Diciembre de 2026",
+  "weddingDateIso": "2026-12-18T16:00:00",
+  "ceremonyTime": "11:00 am",
+  "ceremonyPlace": " Church of the Annunciation",
+  "ceremonyAddress": "105 Main St, Shelbyville, KY 40065",
+  "ceremonyMapUrl": "https://maps.app.goo.gl/GRgE6FbWs1us7aSh9",
+  "receptionPlace": "Shelby Nutricion",
+  "receptionAddress": "205 Midland Blvd. Shelbyville KY 40065",
+  "receptionTime": "5:00 pm",
+  "receptionMapUrl": "https://maps.app.goo.gl/XrZ5GQTAqEHJTts26",
+  "couplePhotoUrl": "/assets/couple.jpg",
+  "videoUrl": "/assets/wedding-video.mp4",
+  "videoHasAudio": true,
+  "musicTrack": "none",
+  "volume": 0.6,
+  "itinTime1": "11:00 am",
+  "itinLabel1": "Ceremonia Religiosa",
+  "itinTime2": "5:00 pm",
+  "itinLabel2": "Recepción",
+  "itinTime3": "6:00 pm",
+  "itinLabel3": "Comida",
+  "itinTime4": "8:00 pm",
+  "itinLabel4": "Primer Vals de los Novios",
+  "itinTime5": "9:00 pm",
+  "itinLabel5": "Gran Fiesta y Brindis",
+  "dressCode": "Formal Riguroso",
+  "specialNotes": "",
+  "whatsappPhone": "+502 533 97 77",
+  "rsvpDeadline": "05 Diciembre de 2026",
+  "theme": "theme-burgundy",
+  "particlesMode": "both",
+  "photoPosition": "center",
+  "photoFit": "cover",
+  "slideDuration": 3.5,
+  "slideshowMusic": "same",
+  "slideshowPhotos": [
+    {
+      "id": "photo_1795925251284_nwf9d8",
+      "url": "/assets/slideshow/photo_0.jpg",
+      "caption": "Boda de Mark"
+    },
+    {
+      "id": "photo_1795925251283_3opp2y",
+      "url": "/assets/slideshow/photo_1.jpg",
+      "caption": "Choche ch"
+    },
+    {
+      "id": "photo_1795925251284_k579pv",
+      "url": "/assets/slideshow/photo_2.jpg",
+      "caption": "Cholos"
+    },
+    {
+      "id": "photo_1795925251284_ykjxoy",
+      "url": "/assets/slideshow/photo_3.jpg",
+      "caption": "coconut"
+    },
+    {
+      "id": "photo_1795925251284_kpg6ck",
+      "url": "/assets/slideshow/photo_4.jpg",
+      "caption": "coconut2"
+    },
+    {
+      "id": "photo_1795925251284_xaqcuz",
+      "url": "/assets/slideshow/photo_5.jpg",
+      "caption": "comida Lucy"
+    },
+    {
+      "id": "photo_1795925251284_zonwet",
+      "url": "/assets/slideshow/photo_6.jpg",
+      "caption": "Navidad"
+    },
+    {
+      "id": "photo_1795925251423_i1rypy",
+      "url": "/assets/slideshow/photo_7.jpg",
+      "caption": "Quince"
+    },
+    {
+      "id": "photo_1795925251283_hd0a3n",
+      "url": "/assets/slideshow/photo_8.jpg",
+      "caption": "quince1"
+    },
+    {
+      "id": "photo_1795925251255_ng1xpt",
+      "url": "/assets/slideshow/photo_9.jpg",
+      "caption": "1rcita"
+    },
+    {
+      "id": "photo_1795925251254_adnvjm",
+      "url": "/assets/slideshow/photo_10.jpg",
+      "caption": "aniversario Elsey y paco"
+    },
+    {
+      "id": "photo_1795925251136_ishybl",
+      "url": "/assets/slideshow/photo_11.jpg",
+      "caption": "cholos2"
+    },
+    {
+      "id": "photo_1795925251283_ov5t03",
+      "url": "/assets/slideshow/photo_12.jpg",
+      "caption": "coche dormida"
+    },
+    {
+      "id": "photo_1795925251283_ntatoa",
+      "url": "/assets/slideshow/photo_13.jpg",
+      "caption": "coche helado"
+    },
+    {
+      "id": "photo_1795925251095_cspf1f",
+      "url": "/assets/slideshow/photo_14.jpg",
+      "caption": "coconut3"
+    },
+    {
+      "id": "photo_1795925251283_9f3872",
+      "url": "/assets/slideshow/photo_15.jpg",
+      "caption": "depa"
+    },
+    {
+      "id": "photo_1795925251254_76goc0",
+      "url": "/assets/slideshow/photo_16.jpg",
+      "caption": "Elesy y Paco"
+    },
+    {
+      "id": "photo_1795925251283_s5powv",
+      "url": "/assets/slideshow/photo_17.jpg",
+      "caption": "quiceE"
+    },
+    {
+      "id": "photo_1795925251255_zctwes",
+      "url": "/assets/slideshow/photo_18.jpg",
+      "caption": "sol azteca"
+    },
+    {
+      "id": "photo_1795925251418_d5zxvj",
+      "url": "/assets/slideshow/photo_19.jpg",
+      "caption": "besocachete"
+    }
+  ],
+  "preheaderText": "NUESTRA BODA",
+  "guestOrnamentText": "✦ INVITACIÓN PERSONAL ✦",
+  "guestHonorLabelText": "Tenemos el honor de invitar a",
+  "countdownTitleText": "TIEMPO PARA EL GRAN DÍA",
+  "ceremonyTitleText": "Ceremonia Religiosa",
+  "receptionTitleText": "Recepción & Fiesta",
+  "itineraryTitleText": "Itinerario del Día",
+  "dressCodeTitleText": "Código de Vestimenta",
+  "rsvpTitleText": "Confirmación de Asistencia",
+  "adminPasswordHash": "d544b67ef9788",
+  "rsvpConfirmations": [
+    {
+      "id": "rsvp_1795917594660_jd71",
+      "name": "Familia y Amigos Especiales",
+      "attending": "yes",
+      "passes": "2 Pases de Honor",
+      "date": "28 nov, 11:24 p.m.",
+      "timestamp": 1795926253834
+    }
+  ],
+  "guestConfirmed": false,
+  "guestAttending": "yes",
+  "publicWebsiteUrl": "https://nuestraboda-gina-y-one.com",
+  "videoDurationSec": 120,
+  "updatedAt": 1795930653244,
+  "isGuestRsvp": false
+}
